@@ -2,7 +2,7 @@ package com.transactionsystem.config;
 
 import com.transactionsystem.security.JwtAuthenticationFilter;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -28,31 +28,40 @@ public class SecurityConfig {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
+    // ===================== SECURITY FILTER CHAIN =====================
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
         throws Exception {
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            .cors(cors -> {})
+            // Disable CSRF (JWT based auth)
             .csrf(AbstractHttpConfigurer::disable)
+            // Enable CORS with custom configuration
+            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            // Stateless session (JWT)
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
+            // Authorization rules
             .authorizeHttpRequests(auth ->
                 auth
+                    // Allow CORS preflight
                     .requestMatchers(HttpMethod.OPTIONS, "/**")
                     .permitAll()
+                    // Auth endpoints
                     .requestMatchers("/api/auth/**")
                     .permitAll()
+                    // Swagger (optional)
                     .requestMatchers(
                         "/v3/api-docs/**",
                         "/swagger-ui/**",
                         "/swagger-ui.html"
                     )
-                    .permitAll() // Open Swagger if present
+                    .permitAll()
+                    // Everything else needs authentication
                     .anyRequest()
                     .authenticated()
             )
+            // JWT filter
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
@@ -61,27 +70,31 @@ public class SecurityConfig {
         return http.build();
     }
 
+    // ===================== PASSWORD ENCODER =====================
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    // ===================== CORS CONFIGURATION =====================
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(
-            Collections.singletonList("http://localhost:*")
-        );
+
+        // Allow all localhost ports (3000, 3001, etc.)
+        configuration.setAllowedOriginPatterns(List.of("http://localhost:*"));
+
         configuration.setAllowedMethods(
             Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS")
         );
-        configuration.setAllowedHeaders(
-            Arrays.asList("Authorization", "Content-Type")
-        );
+
+        configuration.setAllowedHeaders(List.of("*"));
+
         configuration.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
+
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
