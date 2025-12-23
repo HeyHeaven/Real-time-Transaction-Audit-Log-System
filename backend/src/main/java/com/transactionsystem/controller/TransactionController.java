@@ -9,19 +9,27 @@ import com.transactionsystem.service.TransactionService;
 import com.transactionsystem.service.UserService;
 import jakarta.validation.Valid;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
 public class TransactionController {
 
     private final TransactionService transactionService;
     private final TransactionHistoryService historyService;
     private final UserService userService;
+
+    public TransactionController(
+        TransactionService transactionService,
+        TransactionHistoryService historyService,
+        UserService userService
+    ) {
+        this.transactionService = transactionService;
+        this.historyService = historyService;
+        this.userService = userService;
+    }
 
     /**
      * Transfer funds between users

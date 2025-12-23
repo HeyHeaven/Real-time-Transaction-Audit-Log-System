@@ -8,19 +8,27 @@ import com.transactionsystem.security.JwtTokenProvider;
 import com.transactionsystem.service.UserService;
 import jakarta.validation.Valid;
 import java.util.Map;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@RequiredArgsConstructor
 public class AuthController {
 
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
+
+    public AuthController(
+        UserService userService,
+        PasswordEncoder passwordEncoder,
+        JwtTokenProvider tokenProvider
+    ) {
+        this.userService = userService;
+        this.passwordEncoder = passwordEncoder;
+        this.tokenProvider = tokenProvider;
+    }
 
     @PostMapping("/register")
     public ResponseEntity<?> register(

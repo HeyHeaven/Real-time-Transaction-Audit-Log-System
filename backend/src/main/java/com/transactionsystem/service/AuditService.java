@@ -3,8 +3,8 @@ package com.transactionsystem.service;
 import com.transactionsystem.event.TransactionEvent;
 import com.transactionsystem.model.AuditLog;
 import com.transactionsystem.repository.AuditLogRepository;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -17,11 +17,17 @@ import org.springframework.transaction.annotation.Transactional;
  * Ensures audit failures don't rollback successful transactions
  */
 @Service
-@RequiredArgsConstructor
-@Slf4j
 public class AuditService {
 
+    private static final Logger log = LoggerFactory.getLogger(
+        AuditService.class
+    );
+
     private final AuditLogRepository auditLogRepository;
+
+    public AuditService(AuditLogRepository auditLogRepository) {
+        this.auditLogRepository = auditLogRepository;
+    }
 
     /**
      * Asynchronously logs transaction audit

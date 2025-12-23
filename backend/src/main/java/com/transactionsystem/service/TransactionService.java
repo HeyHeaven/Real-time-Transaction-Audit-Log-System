@@ -9,8 +9,8 @@ import com.transactionsystem.model.User;
 import com.transactionsystem.repository.TransactionRepository;
 import com.transactionsystem.repository.UserRepository;
 import java.math.BigDecimal;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -21,13 +21,25 @@ import org.springframework.transaction.annotation.Transactional;
  * Implements pessimistic locking to prevent race conditions
  */
 @Service
-@RequiredArgsConstructor
-@Slf4j
 public class TransactionService {
+
+    private static final Logger log = LoggerFactory.getLogger(
+        TransactionService.class
+    );
 
     private final UserRepository userRepository;
     private final TransactionRepository transactionRepository;
     private final ApplicationEventPublisher eventPublisher;
+
+    public TransactionService(
+        UserRepository userRepository,
+        TransactionRepository transactionRepository,
+        ApplicationEventPublisher eventPublisher
+    ) {
+        this.userRepository = userRepository;
+        this.transactionRepository = transactionRepository;
+        this.eventPublisher = eventPublisher;
+    }
 
     /**
      * Transfer funds between users with full ACID guarantees
