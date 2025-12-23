@@ -1,0 +1,49 @@
+Files that need to be populated with code from artifacts:
+
+BACKEND (Java):
+- backend/pom.xml
+- backend/src/main/resources/application.properties
+- backend/src/main/java/com/transactionsystem/TransactionSystemApplication.java
+- backend/src/main/java/com/transactionsystem/config/SecurityConfig.java
+- backend/src/main/java/com/transactionsystem/config/AsyncConfig.java
+- backend/src/main/java/com/transactionsystem/controller/AuthController.java
+- backend/src/main/java/com/transactionsystem/controller/TransactionController.java
+- backend/src/main/java/com/transactionsystem/service/TransactionService.java
+- backend/src/main/java/com/transactionsystem/service/AuditService.java
+- backend/src/main/java/com/transactionsystem/service/UserService.java
+- backend/src/main/java/com/transactionsystem/service/TransactionHistoryService.java
+- backend/src/main/java/com/transactionsystem/repository/UserRepository.java
+- backend/src/main/java/com/transactionsystem/repository/TransactionRepository.java
+- backend/src/main/java/com/transactionsystem/repository/AuditLogRepository.java
+- backend/src/main/java/com/transactionsystem/model/User.java
+- backend/src/main/java/com/transactionsystem/model/Transaction.java
+- backend/src/main/java/com/transactionsystem/model/AuditLog.java
+- backend/src/main/java/com/transactionsystem/dto/*.java (7 files)
+- backend/src/main/java/com/transactionsystem/security/*.java (2 files)
+- backend/src/main/java/com/transactionsystem/event/TransactionEvent.java
+- backend/src/main/java/com/transactionsystem/exception/*.java (5 files)
+
+FRONTEND (React):
+- frontend/package.json
+- frontend/.env
+- frontend/public/index.html (basic HTML template)
+- frontend/src/index.js
+- frontend/src/App.js
+- frontend/src/apiService.js
+- frontend/src/AuthContext.js
+- frontend/src/Login.js
+- frontend/src/Register.js
+- frontend/src/Dashboard.js
+- frontend/src/TransferForm.js
+- frontend/src/TransactionHistory.js
+- frontend/src/*.css (6 CSS files)
+
+DATABASE:
+- database/schema.sql
+
+DOCUMENTATION:
+- README.md
+- api_requests.md
+- PROJECT_STRUCTURE.md
+
+Total: ~53 files to populate from the artifacts above
